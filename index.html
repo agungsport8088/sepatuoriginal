@@ -90,12 +90,6 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-sport-500 selection:text-white">
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-sport-charcoal text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        <span class="inline-flex items-center gap-2">
-            <span class="bg-sport-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Promo</span>
-            Gratis Ongkir se-Bali & seluruh Indonesia untuk pembelian di atas Rp 750.000!
-        </span>
     </div>
 
     <!-- Header / Navbar -->
@@ -1818,7 +1812,7 @@
         function saveStoreSettings(e) {
             e.preventDefault();
             storeSettings.storeName = document.getElementById('settingStoreName').value.trim() || "AGUNG SPORT 8088";
-            storeSettings.waNumber = document.getElementById('settingWaNumber').value.trim().replace(/\D/g, '') || "6281238088088";
+            storeSettings.waNumber = document.getElementById('settingWaNumber').value.trim().replace(/\D/g, '') || "6281337672222";
             localStorage.setItem('agung_sport_settings', JSON.stringify(storeSettings));
             applyStoreSettings();
             showToast('Pengaturan toko berhasil disimpan!');
@@ -1833,7 +1827,7 @@
 
         function resetDefaultData() {
             products = JSON.parse(JSON.stringify(defaultProducts));
-            storeSettings = { storeName: "AGUNG SPORT 8088", waNumber: "6281238088088" };
+            storeSettings = { storeName: "AGUNG SPORT 8088", waNumber: "6281337672222" };
             localStorage.removeItem('agung_sport_products');
             localStorage.removeItem('agung_sport_settings');
             document.getElementById('settingStoreName').value = storeSettings.storeName;
