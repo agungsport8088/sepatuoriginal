@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGUNG SPORT 8088 - Toko Sepatu Online</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                <!-- Logo & Brand Name -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div id="headerLogoContainer" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Logo rendered via JS -->
+                    </div>
+                    <div>
+                        <h1 class="brand-name-display text-lg sm:text-xl font-black tracking-tight text-slate-900 leading-none">AGUNG SPORT 8088</h1>
+                        <p class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Pusat Sepatu Original & Sport</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="searchInputDesktop" type="text" placeholder="Cari sepatu lari, futsal, basket..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-slate-300 rounded-full text-sm transition-all outline-none">
+                    </div>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openAdminLoginOrDashboard()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <button onclick="toggleCart(true)" class="relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="searchInputMobile" type="text" placeholder="Cari sepatu favoritmu..."
+                        class="w-full pl-10 pr-4 py-2 bg-slate-100 focus:bg-white border border-transparent focus:border-slate-300 rounded-full text-sm transition-all outline-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-rose-600/20 via-slate-900 to-slate-950"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-semibold text-rose-300 mb-5">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i> Koleksi Terbaru 2026
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                    Langkah Pasti Bersama <span class="brand-name-display text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-amber-300">AGUNG SPORT 8088</span>
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                    Temukan koleksi sepatu lari, futsal, basket, dan sneakers kasual dengan kualitas terbaik, harga bersahabat, dan pengiriman cepat ke seluruh Indonesia.
+                </p>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <a href="#katalog" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition-all shadow-lg">
+                        Belanja Sekarang <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button onclick="chatWhatsAppUmum()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Tanya Admin via WA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Category Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">Katalog Produk</h3>
+                <p class="text-sm text-slate-500 mt-0.5">Pilih kategori sesuai kebutuhan olahraga & gayamu</p>
+            </div>
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 border-dashed">
+            <div class="w-16 h-16 mx-auto bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-800">Sepatu tidak ditemukan</h4>
+            <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci atau pilih kategori lain.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center overflow-hidden">
+                    <!-- Logo rendered via JS -->
+                </div>
+                <div>
+                    <p class="brand-name-display text-white font-black tracking-tight">AGUNG SPORT 8088</p>
+                    <p class="text-xs text-slate-400">Original Quality • Fast Response • Terpercaya</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <button onclick="openAdminLoginOrDashboard()" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Login Admin
+                </button>
+                <span class="text-slate-700">•</span>
+                <p class="text-xs">© 2026 <span class="brand-name-display">AGUNG SPORT 8088</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto">
+            <div class="relative bg-slate-100 h-64 md:h-auto">
+                <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+                <span id="modalBadge" class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white shadow"></span>
+                <button onclick="closeProductModal()" class="md:hidden absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-2">
+                        <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-rose-600"></span>
+                        <button onclick="closeProductModal()" class="hidden md:flex w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-slate-900 mt-1"></h3>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span id="modalPrice" class="text-xl font-extrabold text-slate-900"></span>
+                        <span id="modalOldPrice" class="text-sm text-slate-400 line-through"></span>
+                    </div>
+                    <p id="modalDesc" class="text-sm text-slate-600 mt-4 leading-relaxed"></p>
+
+                    <div class="mt-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-700">Pilih Ukuran (EU)</label>
+                            <span id="modalStock" class="text-xs font-medium text-emerald-600"></span>
+                        </div>
+                        <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <button onclick="addSelectedToCart()" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-900"></i>
+                    <h3 class="text-lg font-extrabold text-slate-900">Keranjang Belanja</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+
+            <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-slate-600">Total Pembayaran</span>
+                    <span id="cartTotal" class="text-xl font-black text-slate-900">Rp 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> Checkout via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-slate-900">Login Admin</h3>
+                        <p class="text-xs text-slate-500">Masuk untuk mengelola toko</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+                    <input id="loginUsername" type="text" required placeholder="Masukkan username"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-slate-900 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="loginPassword" type="password" required placeholder="Masukkan password"
+                            class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-200 focus:border-slate-900 outline-none text-sm">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                            <i id="pwdEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-xl">Username atau password salah!</p>
+                <div class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl">
+                    Demo: username <span class="font-bold text-slate-800">admin</span> | password <span class="font-bold text-slate-800">password8088</span>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+                    Masuk Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="adminHeaderLogo" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden"></div>
+                    <div>
+                        <h3 class="font-black text-base leading-none">Dashboard Admin</h3>
+                        <p class="brand-name-display text-xs text-slate-300 mt-1">AGUNG SPORT 8088</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold transition-colors">Keluar</button>
+                    <button onclick="closeAdminDashboard()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-4">
+                <button id="tabBtnProducts" onclick="switchAdminTab('products')" class="px-4 py-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900">
+                    Manajemen Produk
+                </button>
+                <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900">
+                    Pengaturan Toko
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 overflow-y-auto p-5">
+                <!-- Tab Products -->
+                <div id="adminTabProducts">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-100 rounded-2xl px-4 py-3">
+                                <p class="text-[11px] font-semibold text-slate-500">Total Produk</p>
+                                <p id="statTotalProducts" class="text-xl font-black text-slate-900">0</p>
+                            </div>
+                            <div class="bg-slate-100 rounded-2xl px-4 py-3">
+                                <p class="text-[11px] font-semibold text-slate-500">Total Stok</p>
+                                <p id="statTotalStock" class="text-xl font-black text-slate-900">0</p>
+                            </div>
+                        </div>
+                        <button onclick="openProductFormModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk Baru
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Produk</th>
+                                    <th class="px-4 py-3">Kategori</th>
+                                    <th class="px-4 py-3">Harga</th>
+                                    <th class="px-4 py-3">Stok</th>
+                                    <th class="px-4 py-3 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Settings -->
+                <div id="adminTabSettings" class="hidden max-w-xl">
+                    <form onsubmit="saveStoreSettings(event)" class="space-y-5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Foto Profil / Logo Toko</label>
+                            <div class="flex items-center gap-4">
+                                <div id="settingsLogoPreview" class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center overflow-hidden border border-slate-200 shrink-0"></div>
+                                <div class="flex-1 space-y-2">
+                                    <input id="settingLogoUrl" type="text" placeholder="Tempel URL gambar logo..."
+                                        oninput="previewSettingsLogo(this.value)"
+                                        class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs outline-none focus:border-slate-900">
+                                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">
+                                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload dari HP / Komputer
+                                        <input type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Toko</label>
+                            <input id="settingStoreName" type="text" required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-slate-900">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Admin (Contoh: 6281238088088)</label>
+                            <input id="settingWhatsapp" type="text" required
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-slate-900">
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
+                                Simpan Pengaturan
+                            </button>
+                            <button type="button" onclick="resetStoreLogo()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold">
+                                Reset Logo Default
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Product Form Modal -->
+    <div id="adminProductFormModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="productFormTitle" class="text-lg font-black text-slate-900">Tambah Produk Baru</h3>
+                <button onclick="closeProductFormModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="saveAdminProduct(event)" class="space-y-4">
+                <input id="formProdId" type="hidden">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sepatu</label>
+                    <input id="formProdName" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                        <select id="formProdCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                            <option value="Lari">Lari</option>
+                            <option value="Futsal">Futsal</option>
+                            <option value="Basket">Basket</option>
+                            <option value="Kasual">Kasual</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Stok</label>
+                        <input id="formProdStock" type="number" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Harga Jual (Rp)</label>
+                        <input id="formProdPrice" type="number" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Harga Coret (Opsional)</label>
+                        <input id="formProdOldPrice" type="number" min="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">URL Gambar Produk</label>
+                    <input id="formProdImage" type="url" required placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Ukuran Tersedia</label>
+                    <div id="formSizeCheckboxes" class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="38"> 38</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="39"> 39</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="40"> 40</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="41"> 41</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="42"> 42</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="43"> 43</label>
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"><input type="checkbox" value="44"> 44</label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi</label>
+                    <textarea id="formProdDesc" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-slate-900"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">Simpan Produk</button>
+                    <button type="button" onclick="closeProductFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+    <script>
+        // Default Store Settings
+        const defaultSettings = {
+            storeName: "AGUNG SPORT 8088",
+            whatsapp: "6281238088088",
+            logoUrl: ""
+        };
+
+        // Default Product Catalog
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Agung Pro Run X1",
+                category: "Lari",
+                price: 549000,
+                oldPrice: 699000,
+                stock: 18,
+                rating: 4.9,
+                reviews: 124,
+                badge: "Terlaris",
+                badgeColor: "bg-rose-600",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+                sizes: [39, 40, 41, 42, 43, 44],
+                description: "Sepatu lari ringan dengan bantalan foam responsif dan upper mesh breathable untuk kenyamanan lari jarak jauh."
+            },
+            {
+                id: 2,
+                name: "Aero Speed Futsal V8",
+                category: "Futsal",
+                price: 389000,
+                oldPrice: 450000,
+                stock: 22,
+                rating: 4.8,
+                reviews: 86,
+                badge: "Diskon",
+                badgeColor: "bg-rose-600",
+                image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+                sizes: [39, 40, 41, 42, 43],
+                description: "Sol karet anti-slip dengan daya cengkeram kuat di lapangan indoor maupun sintetis. Kontrol bola maksimal."
+            },
+            {
+                id: 3,
+                name: "Court Dunk High 8088",
+                category: "Basket",
+                price: 675000,
+                oldPrice: null,
+                stock: 12,
+                rating: 4.9,
+                reviews: 64,
+                badge: "Baru",
+                badgeColor: "bg-slate-900",
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+                sizes: [40, 41, 42, 43, 44],
+                description: "Perlindungan pergelangan kaki ekstra dengan traksi multidirectional untuk performa melompat dan pivot terbaik."
+            },
+            {
+                id: 4,
+                name: "Urban Classic White",
+                category: "Kasual",
+                price: 329000,
+                oldPrice: 399000,
+                stock: 30,
+                rating: 4.7,
+                reviews: 210,
+                badge: "Hemat",
+                badgeColor: "bg-emerald-600",
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+                sizes: [38, 39, 40, 41, 42, 43],
+                description: "Sneakers kasual minimalis berwarna putih bersih yang cocok dipadukan dengan outfit harian maupun semi-formal."
+            }
+        ];
+
+        // App State
+        let storeSettings = JSON.parse(localStorage.getItem('as8088_settings')) || { ...defaultSettings };
+        let products = JSON.parse(localStorage.getItem('as8088_products')) || [...defaultProducts];
+        let cart = JSON.parse(localStorage.getItem('as8088_cart')) || [];
+        let activeCategory = 'Semua';
+        let searchQuery = '';
+        let selectedProduct = null;
+        let selectedSize = null;
+        let isAdminLoggedIn = sessionStorage.getItem('as8088_admin') === 'true';
+
+        const categories = ['Semua', 'Lari', 'Futsal', 'Basket', 'Kasual'];
+
+        function formatRupiah(num) {
+            return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function getDefaultLogoSvg(sizeClass = 'w-6 h-6') {
+            return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+        }
+
+        function applyStoreSettings() {
+            document.title = `${storeSettings.storeName} - Toko Sepatu Online`;
+            document.querySelectorAll('.brand-name-display').forEach(el => {
+                el.textContent = storeSettings.storeName;
+            });
+
+            const logoHtml = storeSettings.logoUrl
+                ? `<img src="${storeSettings.logoUrl}" alt="Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='${getDefaultLogoSvg('w-5 h-5').replace(/"/g, '&quot;')}'">`
+                : getDefaultLogoSvg('w-5 h-5');
+
+            ['headerLogoContainer', 'footerLogoContainer', 'adminHeaderLogo', 'settingsLogoPreview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = logoHtml;
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                    isActive ? 'bg-slate-900 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                }">${cat}</button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <article onclick="openProductModal(${p.id})" class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col">
+                    <div class="relative aspect-square bg-slate-100 overflow-hidden">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold text-white ${p.badgeColor || 'bg-slate-900'} shadow">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">${p.category}</p>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-0.5 line-clamp-1">${p.name}</h4>
+                        </div>
+                        <div class="mt-3">
+                            <div class="flex items-baseline gap-1.5 flex-wrap">
+                                <span class="text-sm sm:text-base font-black text-slate-900">${formatRupiah(p.price)}</span>
+                                ${p.oldPrice ? `<span class="text-[11px] text-slate-400 line-through">${formatRupiah(p.oldPrice)}</span>` : ''}
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">Stok: ${p.stock} • ${p.sizes.length} ukuran</p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openProductModal(id) {
+            selectedProduct = products.find(p => p.id === id);
+            if (!selectedProduct) return;
+            selectedSize = selectedProduct.sizes[0] || null;
+
+            document.getElementById('modalImg').src = selectedProduct.image;
+            const badgeEl = document.getElementById('modalBadge');
+            badgeEl.textContent = selectedProduct.badge || 'Ready';
+            badgeEl.className = `absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white shadow ${selectedProduct.badgeColor || 'bg-slate-900'}`;
+            document.getElementById('modalCategory').textContent = selectedProduct.category;
+            document.getElementById('modalTitle').textContent = selectedProduct.name;
+            document.getElementById('modalPrice').textContent = formatRupiah(selectedProduct.price);
+            document.getElementById('modalOldPrice').textContent = selectedProduct.oldPrice ? formatRupiah(selectedProduct.oldPrice) : '';
+            document.getElementById('modalDesc').textContent = selectedProduct.description;
+            document.getElementById('modalStock').textContent = `Stok tersedia: ${selectedProduct.stock}`;
+
+            renderModalSizes();
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function renderModalSizes() {
+            const container = document.getElementById('modalSizes');
+            container.innerHTML = selectedProduct.sizes.map(sz => {
+                const active = sz === selectedSize;
+                return `<button onclick="selectSize(${sz})" class="w-11 h-10 rounded-xl text-sm font-bold border transition-all ${
+                    active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                }">${sz}</button>`;
+            }).join('');
+        }
+
+        function selectSize(sz) {
+            selectedSize = sz;
+            renderModalSizes();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addSelectedToCart() {
+            if (!selectedProduct || !selectedSize) return;
+            const existing = cart.find(item => item.id === selectedProduct.id && item.size === selectedSize);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: selectedProduct.id,
+                    name: selectedProduct.name,
+                    price: selectedProduct.price,
+                    image: selectedProduct.image,
+                    size: selectedSize,
+                    qty: 1
+                });
+            }
+            saveCart();
+            closeProductModal();
+            showToast(`${selectedProduct.name} (EU ${selectedSize}) masuk keranjang!`);
+        }
+
+        function saveCart() {
+            localStorage.setItem('as8088_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function renderCart() {
+            const badge = document.getElementById('cartBadge');
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.textContent = totalQty;
+
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-400"><i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-3 opacity-40"></i><p class="text-sm font-medium">Keranjang belanja masih kosong</p></div>`;
+                totalEl.textContent = formatRupiah(0);
+                lucide.createIcons();
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                total += item.price * item.qty;
+                return `
+                <div class="flex gap-3 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-slate-100">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-slate-900 text-sm truncate">${item.name}</h4>
+                        <p class="text-xs text-slate-500">Ukuran EU ${item.size}</p>
+                        <p class="text-sm font-extrabold text-slate-900 mt-1">${formatRupiah(item.price)}</p>
+                    </div>
+                    <div class="flex flex-col items-end justify-between">
+                        <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <div class="flex items-center gap-1.5 bg-slate-100 rounded-lg p-0.5">
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-white text-slate-700 font-bold text-xs">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-white text-slate-700 font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            totalEl.textContent = formatRupiah(total);
+            lucide.createIcons();
+        }
+
+        function updateCartQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart();
+        }
+
+        function removeCartItem(idx) {
+            cart.splice(idx, 1);
+            saveCart();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                renderCart();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function chatWhatsAppUmum() {
+            const text = encodeURIComponent(`Halo Admin ${storeSettings.storeName}, saya ingin bertanya mengenai stok sepatu.`);
+            window.open(`https://wa.me/${storeSettings.whatsapp}?text=${text}`, '_blank');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Keranjang belanja masih kosong!');
+                return;
+            }
+            let message = `Halo Admin ${storeSettings.storeName}, saya ingin memesan:\n\n`;
+            let total = 0;
+            cart.forEach((item, i) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                message += `${i + 1}. ${item.name} (EU ${item.size}) x${item.qty} = ${formatRupiah(sub)}\n`;
+            });
+            message += `\n*Total: ${formatRupiah(total)}*\nMohon info ketersediaan & ongkir. Terima kasih!`;
+            window.open(`https://wa.me/${storeSettings.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Admin Auth & Dashboard
+        function openAdminLoginOrDashboard() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('loginError').classList.add('hidden');
+                const modal = document.getElementById('adminLoginModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('adminLoginModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('loginPassword');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPassword').value;
+            if (user === 'admin' && pass === 'password8088') {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('as8088_admin', 'true');
+                closeAdminLoginModal();
+                openAdminDashboard();
+                showToast('Login admin berhasil!');
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('as8088_admin');
+            closeAdminDashboard();
+            showToast('Anda telah keluar dari mode admin.');
+        }
+
+        function openAdminDashboard() {
+            renderAdminProducts();
+            document.getElementById('settingStoreName').value = storeSettings.storeName;
+            document.getElementById('settingWhatsapp').value = storeSettings.whatsapp;
+            document.getElementById('settingLogoUrl').value = storeSettings.logoUrl || '';
+            applyStoreSettings();
+            const modal = document.getElementById('adminDashboardModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAdminDashboard() {
+            const modal = document.getElementById('adminDashboardModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdminTab(tab) {
+            const isProd = tab === 'products';
+            document.getElementById('adminTabProducts').classList.toggle('hidden', !isProd);
+            document.getElementById('adminTabSettings').classList.toggle('hidden', isProd);
+            document.getElementById('tabBtnProducts').className = isProd
+                ? 'px-4 py-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900'
+                : 'px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900';
+            document.getElementById('tabBtnSettings').className = !isProd
+                ? 'px-4 py-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900'
+                : 'px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900';
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem('as8088_products', JSON.stringify(products));
+            renderProducts();
+            renderAdminProducts();
+        }
+
+        function renderAdminProducts() {
+            document.getElementById('statTotalProducts').textContent = products.length;
+            document.getElementById('statTotalStock').textContent = products.reduce((s, p) => s + (Number(p.stock) || 0), 0);
+
+            const tbody = document.getElementById('adminProductTableBody');
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 flex items-center gap-3">
+                        <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-lg object-cover bg-slate-100">
+                        <span class="font-bold text-slate-900">${p.name}</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-600">${p.category}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-900">${formatRupiah(p.price)}</td>
+                    <td class="px-4 py-3 text-slate-600">${p.stock}</td>
+                    <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="openProductFormModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Edit</button>
+                        <button onclick="deleteAdminProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openProductFormModal(productId = null) {
+            const modal = document.getElementById('adminProductFormModal');
+            const title = document.getElementById('productFormTitle');
+            const checkboxes = document.querySelectorAll('#formSizeCheckboxes input[type="checkbox"]');
+
+            if (productId) {
+                const p = products.find(item => item.id === productId);
+                if (!p) return;
+                title.textContent = "Edit Produk";
+                document.getElementById('formProdId').value = p.id;
+                document.getElementById('formProdName').value = p.name;
+                document.getElementById('formProdCategory').value = p.category;
+                document.getElementById('formProdStock').value = p.stock;
+                document.getElementById('formProdPrice').value = p.price;
+                document.getElementById('formProdOldPrice').value = p.oldPrice || '';
+                document.getElementById('formProdImage').value = p.image;
+                document.getElementById('formProdDesc').value = p.description;
+                checkboxes.forEach(cb => cb.checked = p.sizes.includes(parseInt(cb.value)));
+            } else {
+                title.textContent = "Tambah Produk Baru";
+                document.getElementById('formProdId').value = '';
+                document.getElementById('formProdName').value = '';
+                document.getElementById('formProdCategory').value = 'Lari';
+                document.getElementById('formProdStock').value = 15;
+                document.getElementById('formProdPrice').value = '';
+                document.getElementById('formProdOldPrice').value = '';
+                document.getElementById('formProdImage').value = '';
+                document.getElementById('formProdDesc').value = '';
+                checkboxes.forEach(cb => cb.checked = ['39', '40', '41', '42', '43'].includes(cb.value));
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductFormModal() {
+            const modal = document.getElementById('adminProductFormModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveAdminProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('formProdId').value;
+            const name = document.getElementById('formProdName').value.trim();
+            const category = document.getElementById('formProdCategory').value;
+            const stock = parseInt(document.getElementById('formProdStock').value) || 0;
+            const price = parseInt(document.getElementById('formProdPrice').value) || 0;
+            const oldPriceVal = document.getElementById('formProdOldPrice').value;
+            const oldPrice = oldPriceVal ? parseInt(oldPriceVal) : null;
+            const image = document.getElementById('formProdImage').value.trim();
+            const description = document.getElementById('formProdDesc').value.trim();
+
+            const sizes = Array.from(document.querySelectorAll('#formSizeCheckboxes input[type="checkbox"]:checked'))
+                .map(cb => parseInt(cb.value));
+
+            if (sizes.length === 0) {
+                showToast('Pilih minimal 1 ukuran sepatu!');
+                return;
+            }
+
+            if (idVal) {
+                const idx = products.findIndex(p => p.id === parseInt(idVal));
+                if (idx > -1) {
+                    products[idx] = { ...products[idx], name, category, stock, price, oldPrice, image, description, sizes };
+                    showToast('Produk berhasil diperbarui!');
+                }
+            } else {
+                const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                products.push({
+                    id: newId, name, category, price, oldPrice, stock,
+                    rating: 5.0, reviews: 1,
+                    badge: oldPrice && oldPrice > price ? 'Diskon' : 'Baru',
+                    badgeColor: oldPrice && oldPrice > price ? 'bg-rose-600' : 'bg-slate-900',
+                    image, sizes, description
+                });
+                showToast('Produk baru berhasil ditambahkan!');
+            }
+
+            closeProductFormModal();
+            saveProductsToStorage();
+        }
+
+        function deleteAdminProduct(productId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) return;
+            products = products.filter(p => p.id !== productId);
+            saveProductsToStorage();
+            showToast('Produk berhasil dihapus!');
+        }
+
+        // Settings Functions
+        function previewSettingsLogo(url) {
+            const preview = document.getElementById('settingsLogoPreview');
+            if (url && url.trim()) {
+                preview.innerHTML = `<img src="${url.trim()}" alt="Preview" class="w-full h-full object-cover">`;
+            } else {
+                preview.innerHTML = getDefaultLogoSvg('w-6 h-6');
+            }
+        }
+
+        function handleLogoFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                document.getElementById('settingLogoUrl').value = dataUrl;
+                previewSettingsLogo(dataUrl);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveStoreSettings(e) {
+            e.preventDefault();
+            storeSettings.storeName = document.getElementById('settingStoreName').value.trim() || defaultSettings.storeName;
+            storeSettings.whatsapp = document.getElementById('settingWhatsapp').value.replace(/\D/g, '') || defaultSettings.whatsapp;
+            storeSettings.logoUrl = document.getElementById('settingLogoUrl').value.trim();
+            localStorage.setItem('as8088_settings', JSON.stringify(storeSettings));
+            applyStoreSettings();
+            showToast('Pengaturan toko berhasil disimpan!');
+        }
+
+        function resetStoreLogo() {
+            document.getElementById('settingLogoUrl').value = '';
+            storeSettings.logoUrl = '';
+            previewSettingsLogo('');
+            showToast('Logo direset. Klik Simpan Pengaturan untuk menerapkan.');
+        }
+
+        // Search Listeners
+        document.getElementById('searchInputDesktop').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('searchInputMobile').value = searchQuery;
+            renderProducts();
+        });
+        document.getElementById('searchInputMobile').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('searchInputDesktop').value = searchQuery;
+            renderProducts();
+        });
+
+        // Initialize App
+        applyStoreSettings();
+        renderCategories();
+        renderProducts();
+        renderCart();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
